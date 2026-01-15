@@ -1,19 +1,40 @@
-# Algoritmos, Estructuras de Datos y Entrevistas
+# Algoritmos y Estructuras de Datos
+Material basado en curso y repositorio de [danielblanco96](https://github.com/danielblanco96/algoritmos-estructuras-datos-entrevistas-udemy)
+## Objetivo
 
-Bienvenido al repositorio del curso de Udemy **'Algoritmos, Estructuras de Datos y Entrevistas'** Aquí encontrarás todos los ejemplos prácticos vistos en el curso.
+Proporcionar una referencia práctica y educativa que cubra los temas más importantes en ciencias de la computación, con énfasis en:
 
-Puedes adquirir el curso en [Udemy](https://www.udemy.com/course/algoritmos-estructuras-de-datos-y-entrevistas-programacion/?referralCode=692670101BBE5EDEED83). Contacta conmigo por [LinkedIn](https://www.linkedin.com/in/daniel-blanco-calvi%C3%B1o-7454ab13b/) para obtener un código de descuento!
+- ✅ Comprensión profunda de conceptos fundamentales
+- ✅ Implementaciones eficientes y optimizadas
+- ✅ Casos de prueba exhaustivos
+- ✅ Preparación para entrevistas técnicas en grandes empresas
+
+## Estructura del Proyecto
+
+El proyecto está organizado en módulos temáticos, cada uno con su propia carpeta que contiene:
+
+| Módulo | Contenido |
+|--------|----------|
+| **00-CodeSamples** | Ejemplos base y utilidades generales |
+| **03-ArraysStringsHashTables** | Arrays, strings, tablas hash y problemas relacionados |
+| **04-LinkedLists** | Listas enlazadas simples, dobles y circulares |
+| **05-StacksQueues** | Pilas y colas, incluyendo aplicaciones |
+| **06-Trees** | Árboles binarios, AVL, tries y recorridos |
+| **07-Graphs** | Grafos, BFS, DFS, caminos más cortos, etc. |
+| **08-Heaps** | Montículos (min-heap, max-heap) y aplicaciones |
+| **09-Tries** | Árboles de prefijos y búsqueda de palabras |
+| **10-Sorting** | Algoritmos de ordenamiento: QuickSort, MergeSort, etc. |
+| **11-Searching** | Búsqueda binaria y técnicas avanzadas |
+| **12-DynamicProgramming** | Programación dinámica y memoización |
+| **13-BitManipulation** | Manipulación de bits y operaciones binarias |
+| **14-ExtraProblems** | Problemas adicionales y desafíos |
+
+## Características
+
+- 📚 Implementaciones limpias y bien documentadas
+- 🧪 Test cases exhaustivos para cada algoritmo
+- 💡 Explicaciones de complejidad (Big O)
+- 🎯 Soluciones optimizadas
+- 🔄 Manejo de casos extremos y edge cases
 
 
-- [Arrays, Strings y Hash Tables.](https://github.com/danielblanco96/algoritmos-estructuras-datos-entrevistas-udemy/tree/main/03-ArraysStringsHashTables)
-- [Linked Lists.](https://github.com/danielblanco96/algoritmos-estructuras-datos-entrevistas-udemy/tree/main/04-LinkedLists)
-- [Stacks y Queues.](https://github.com/danielblanco96/algoritmos-estructuras-datos-entrevistas-udemy/tree/main/05-StacksQueues)
-- [Trees.](https://github.com/danielblanco96/algoritmos-estructuras-datos-entrevistas-udemy/tree/main/06-Trees)
-- [Graphs.](https://github.com/danielblanco96/algoritmos-estructuras-datos-entrevistas-udemy/tree/main/07-Graphs)
-- [Heaps.](https://github.com/danielblanco96/algoritmos-estructuras-datos-entrevistas-udemy/tree/main/08-Heaps)
-- [Tries.](https://github.com/danielblanco96/algoritmos-estructuras-datos-entrevistas-udemy/tree/main/09-Tries)
-- [Dynamic Programming.](https://github.com/danielblanco96/algoritmos-estructuras-datos-entrevistas-udemy/tree/main/12-DynamicProgramming)
-- [Sorting.](https://github.com/danielblanco96/algoritmos-estructuras-datos-entrevistas-udemy/tree/main/10-Sorting)
-- [Searching.](https://github.com/danielblanco96/algoritmos-estructuras-datos-entrevistas-udemy/tree/main/11-Searching)
-- [Bit Manipulation.](https://github.com/danielblanco96/algoritmos-estructuras-datos-entrevistas-udemy/tree/main/13-BitManipulation)
-- [Extra Problems.](https://github.com/danielblanco96/algoritmos-estructuras-datos-entrevistas-udemy/tree/main/13-BitManipulation)
