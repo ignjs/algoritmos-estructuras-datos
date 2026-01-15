@@ -1,5 +1,6 @@
 package com.danielblanco.algoritmosestructuras.arraysstringshashtables._04_zero_matrix;
 
+import java.util.Arrays;
 
 /*
  * Dada una matriz, escribe un algoritmo para establecer ceros en la fila F y columna C si existe un
@@ -18,7 +19,34 @@ package com.danielblanco.algoritmosestructuras.arraysstringshashtables._04_zero_
  */
 public class ZeroMatrix {
 
+  /*
+   * Lo que haria en este caso es recorrer la matriz por medio de un for anidado. El primer for para recorrer las filas y el sgundo para recorrer las columnas.
+   * En cada iteracion validarias si la celda actual es igual a 0. Si es asi, marcarias la fila y la columna con true.
+   * Luego, en un segundo recorrido, utilizaras estos arrays para establecer los ceros en la matriz original.
+   */
+
   public void zeroMatrix(int[][] matrix) {
-    throw new UnsupportedOperationException("Not implemented yet");
+    boolean[] zeroRows = new boolean[matrix.length];
+    boolean[] zeroCols = new boolean[matrix[0].length];
+
+    // First pass: identify all rows and columns that need to be zeroed
+    for (int row = 0; row < matrix.length; row++) {
+      for (int col = 0; col < matrix[row].length; col++) {
+        if (matrix[row][col] == 0) {
+          zeroRows[row] = true;
+          zeroCols[col] = true;
+        }
+      }
+    }
+
+    // Second pass: zero out identified rows and columns
+    for (int i = 0; i < matrix.length; i++) {
+      for (int j = 0; j < matrix[0].length; j++) {
+        if (zeroRows[i] || zeroCols[j]) {
+          matrix[i][j] = 0;
+        }
+      }
+    }
   }
+
 }

@@ -13,7 +13,34 @@ import com.danielblanco.algoritmosestructuras._00_linkedlist.Node;
  */
 public class AddTwoNumbers {
 
+  /*
+   * La idea es recorrer ambas listas simultáneamente, sumando los valores de los nodos
+   * correspondientes junto con cualquier acarreo (carry) de la suma anterior.
+   * Si la suma de dos dígitos más el acarreo es mayor o igual a 10, se calcula el nuevo acarreo.
+   * Se crea un nuevo nodo para cada dígito del resultado y se enlaza a la lista resultante.
+   * Al final, si hay un acarreo restante, se añade un nodo adicional al final de la lista.
+   */
+
   public Node addTwoNumbers(Node list1, Node list2) {
-    throw new UnsupportedOperationException("Not implemented yet");
+    Node dummyHead = new Node(0);
+    Node p = list1, q = list2, current = dummyHead;
+    int carry = 0;
+
+    while (p != null || q != null) {
+      int x = (p != null) ? p.value : 0;
+      int y = (q != null) ? q.value : 0;
+      int sum = carry + x + y;
+      carry = sum / 10;
+      current.next = new Node(sum % 10);
+      current = current.next;
+      if (p != null) p = p.next;
+      if (q != null) q = q.next;
+    }
+
+    if (carry > 0) {
+      current.next = new Node(carry);
+    }
+
+    return dummyHead.next;
   }
 }

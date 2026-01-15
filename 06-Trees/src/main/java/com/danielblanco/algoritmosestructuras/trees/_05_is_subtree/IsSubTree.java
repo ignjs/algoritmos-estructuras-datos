@@ -38,6 +38,22 @@ import com.danielblanco.algoritmosestructuras.trees._00_binarytree.Node;
 public class IsSubTree {
 
   public boolean isSubtree(Node first, Node second) {
-    throw new UnsupportedOperationException("Not implemented yet");
+    // Si el primer árbol es nulo, no puede contener ningún subárbol
+    if (first == null) return false; 
+    // Si el segundo árbol es nulo, siempre es subárbol
+    if (second == null) return true;
+    // Verificamos si los árboles son iguales desde el nodo actual
+    return checkSubtree(first, second) || isSubtree(first.left, second) || isSubtree(first.right, second);
+}
+
+  private boolean checkSubtree(Node first, Node second) {
+    // Si ambos nodos son nulos, son iguales
+    if (first == null && second == null) return true;
+    // Si uno de los nodos es nulo o sus valores no coinciden, no son iguales
+    if (first == null || second == null) return false;
+    // Si los valores de los nodos no coinciden, no son iguales
+    if (first.value != second.value) return false;
+    // Verificamos recursivamente los subárboles izquierdo y derecho
+    return checkSubtree(first.left, second.left) && checkSubtree(first.right, second.right);
   }
 }

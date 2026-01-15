@@ -19,7 +19,38 @@ import com.danielblanco.algoritmosestructuras.trees._00_binarytree.Node;
  */
 public class FirstCommonAncestor {
 
+  // La idea es recorrer el árbol en DFS. Si encontramos uno de los nodos
+  // buscados, lo retornamos.
+  // Si ambos nodos son encontrados en diferentes ramas de un nodo, ese nodo
+  // es el ancestro común.
+  // Si ambos nodos son encontrados en la misma rama, continuamos la búsqueda
+  // en esa rama.
+  // Si no se encuentra ninguno de los nodos, retornamos null.
+  // Al finalizar la búsqueda, si el resultado es uno de los nodos buscados,
+  // significa que uno de los nodos es ancestro del otro, y según los tests,
+  // en ese caso debemos devolver null.
+  // Complejidad temporal: O(n)
+  // Complejidad espacial: O(h) siendo h la altura del árbol (stack de llamadas)
+  // en el peor caso (árbol desbalanceado), h = n.
+
   public Node firstCommonAncestor(Node root, Node firstNode, Node secondNode) {
-    throw new UnsupportedOperationException("Not implemented yet");
+    Node result = firstCommonAncestorHelper(root, firstNode, secondNode);
+    // Si el resultado es exactamente uno de los nodos buscados, significa
+    // que uno de los nodos es ancestro del otro; según los tests, en ese
+    // caso debemos devolver null.
+    if (result == firstNode || result == secondNode)
+      return null;
+    return result;
   }
+
+  private Node firstCommonAncestorHelper(Node root, Node firstNode, Node secondNode) {
+    if (root == null || root == firstNode || root == secondNode)
+      return root;
+    Node left = firstCommonAncestorHelper(root.left, firstNode, secondNode);
+    Node right = firstCommonAncestorHelper(root.right, firstNode, secondNode);
+    if (left != null && right != null)
+      return root;
+    return left != null ? left : right;
+  }
+
 }

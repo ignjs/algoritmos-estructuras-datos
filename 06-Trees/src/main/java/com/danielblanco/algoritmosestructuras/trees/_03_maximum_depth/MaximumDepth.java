@@ -17,6 +17,7 @@ import com.danielblanco.algoritmosestructuras.trees._00_binarytree.Node;
 public class MaximumDepth {
 
   public int maxDepth(Node root) {
-    throw new UnsupportedOperationException("Not implemented yet");
+    if (root == null) return 0;
+    return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
   }
 }

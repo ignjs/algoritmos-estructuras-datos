@@ -1,5 +1,7 @@
 package com.danielblanco.algoritmosestructuras.arraysstringshashtables._02_two_sum;
 
+import java.util.Map;
+
 /*
  * Dado un array de números enteros y un target, retorna los índices de dos
  * números para los que la suma de ambos sea igual al target.
@@ -17,7 +19,26 @@ package com.danielblanco.algoritmosestructuras.arraysstringshashtables._02_two_s
  */
 public class TwoSum {
 
+  /*
+   * La idea es utilizar un HashMap para almacenar los números que hemos visto
+   * hasta ahora junto con sus índices. A medida que recorremos el array, para
+   * cada número, calculamos su complemento (target - número actual) y verificamos
+   * si ese complemento ya está en el HashMap. Si está, hemos encontrado la solución
+   * y devolvemos los índices. Si no está, añadimos el número actual y su índice
+   * al HashMap y continuamos.
+   */
+
   public int[] twoSum(int[] nums, int target) {
-    throw new UnsupportedOperationException("Not implemented yet");
+    if (nums == null || nums.length < 2) {
+      return null;
+    }
+    Map<Integer, Integer> map = new java.util.HashMap<Integer, Integer>();
+    for (int i = 0; i < nums.length; i++) {
+      if(map.containsKey(target - nums[i])) {
+        return new int[] {map.get(target - nums[i]), i};
+      }
+      map.put(nums[i], i);
+    }
+    return null;
   }
 }

@@ -15,26 +15,47 @@ import java.util.Deque;
  * https://stackoverflow.com/questions/12524826/why-should-i-use-deque-over-stack
  */
 public class QueueWithStacks {
+
+  /*
+   * la idea es usar dos pilas para implementar la cola. La primera pila
+   * (firstStack) se utiliza para almacenar los elementos
+   * cuando se agregan a la cola, y la segunda pila (secondStack) se utiliza para
+   * eliminar y ver los elementos de la cola.
+   * Cuando se realiza una operación de eliminación o consulta, si la segunda pila
+   * está vacía, se transfieren todos los elementos
+   * de la primera pila a la segunda pila, invirtiendo así el orden de los
+   * elementos y permitiendo que el elemento más antiguo.
+   */
+
   Deque<Integer> firstStack = new ArrayDeque<>();
   Deque<Integer> secondStack = new ArrayDeque<>();
 
   public void add(Integer value) {
-    throw new UnsupportedOperationException("Not implemented yet");
+    firstStack.push(value);
+  }
+
+  private void shiftStacks() {
+    if (secondStack.isEmpty()) {
+      while (!firstStack.isEmpty()) {
+        secondStack.push(firstStack.pop());
+      }
+    }
   }
 
   public Integer peek() {
-    throw new UnsupportedOperationException("Not implemented yet");
+    shiftStacks();
+    return secondStack.peek();
   }
 
   public Integer remove() {
-    throw new UnsupportedOperationException("Not implemented yet");
+    return secondStack.pop();
   }
 
   public boolean isEmpty() {
-    throw new UnsupportedOperationException("Not implemented yet");
+    return firstStack.isEmpty() && secondStack.isEmpty();
   }
 
   public int size() {
-    throw new UnsupportedOperationException("Not implemented yet");
+    return firstStack.size() + secondStack.size();
   }
 }
